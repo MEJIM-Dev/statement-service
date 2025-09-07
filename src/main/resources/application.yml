@@ -1,0 +1,82 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: statement-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/payrolldb
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: e9a64b4fa7f77f
+    password: 93d06803ea49c9
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: true
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    addresses: localhost
+    username: guest
+    password: guest
+    virtual-host: leasing
+    properties:
+      routing-key: cileasing-notification.key
+      email-queue: cileasing-email-notification
+      email-dead-queue: cileasing-email-notification-dlx
+      email-exchange: cileasing-email-exchange
+      push-queue: cileasing-push-notification
+      push-dead-queue: cileasing-push-notification-dlx
+      push-exchange: cileasing-push-exchange
+      sms-queue: cileasing-sms-notification
+      sms-dead-queue: cileasing-sms-notification-dlx
+      sms-exchange: cileasing-sms-exchange
+      audit-log-queue: cileasing-audit-log-notification
+      audit-log-dead-queue: cileasing-audit-log-notification-dlx
+      audit-log-exchange: cileasing-audit-log-exchange
+      user-last-login-date-queue: cileasing-user-last-login-date-notification
+      user-last-login-date-dead-queue: cileasing-user-last-login-date-notification-dlx
+      user-last-login-date-exchange: cileasing-user-last-login-date-exchange
+
+logging:
+  level:
+    com.me.statementService: INFO
+    org:
+      hibernate:
+        orm:
+          connections:
+            pooling: ERROR
+
+file:
+  upload-dir: /home/azureuser/uploads/
+  payroll-pdf-upload-dir: payroll-pdf/
+
+template:
+  payroll-pdf: payroll-pdf-template
+  payroll-email: payroll-template
+
+app:
+  mail:
+    noreply: support@hydrogenhr.com
